@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Preset } from "./bindings/Preset";
 
+export const MAX_ITEMS = 200;
 const MAX_DELAY_MS = 120_000;
 const BLOCKED_OPEN_EXTENSIONS = new Set([
   "exe",
@@ -55,11 +56,16 @@ const webUrl = z
   .refine((value) => {
     try {
       const url = new URL(value);
-      return (url.protocol === "http:" || url.protocol === "https:") && url.host.length > 0;
+      const isHttp = url.protocol === "http:" || url.protocol === "https:";
+      return isHttp && url.host.length > 0 && !url.host.includes("%");
     } catch {
       return false;
     }
   }, "errors.url");
+
+export function isWebUrl(value: string): boolean {
+  return webUrl.safeParse(value).success;
+}
 
 const delay = z.number().int().min(0).max(MAX_DELAY_MS, "errors.delay");
 
@@ -128,7 +134,7 @@ export const presetSchema = z.object({
   ]),
   tabMode: z.enum(["newWindow", "existingWindow"]),
   defaultDelayMs: delay,
-  items: z.array(item).max(200, "errors.tooManyItems"),
+  items: z.array(item).max(MAX_ITEMS, "errors.tooManyItems"),
   shortcuts: z.array(z.string()),
 });
 

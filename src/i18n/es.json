@@ -60,9 +60,10 @@
     "defaultDelay": "Retardo entre elementos (segundos)",
     "items": "Elementos",
     "noItems": "Añade programas, apps, webs, carpetas o archivos.",
-    "addApp": "App instalada",
+    "addApp": "App",
     "addExe": "Programa (.exe)",
     "addUrl": "Web",
+    "addUrlList": "Lista de webs",
     "addFolder": "Carpeta",
     "addFile": "Archivo",
     "unsavedTitle": "¿Descartar cambios?",
@@ -126,6 +127,16 @@
     "loading": "Cargando apps instaladas…",
     "empty": "Ninguna app coincide con la búsqueda.",
     "add": "Añadir"
+  },
+  "urlList": {
+    "title": "Añadir lista de webs",
+    "label": "Direcciones",
+    "hint": "Una por línea. Cada una se añade como un elemento Web independiente.",
+    "add": "Añadir",
+    "ignored_one": "{{count}} línea no es una dirección válida y se ignorará:",
+    "ignored_other": "{{count}} líneas no son direcciones válidas y se ignorarán:",
+    "tooMany_one": "Demasiados elementos: solo cabe {{count}} más en este preset.",
+    "tooMany_other": "Demasiados elementos: solo caben {{count}} más en este preset."
   },
   "settings": {
     "title": "Ajustes",

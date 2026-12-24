@@ -6,6 +6,7 @@ import {
   File,
   Folder,
   Globe,
+  ListPlus,
   Play,
   Save,
   SquareTerminal,
@@ -21,10 +22,11 @@ import type { TabMode } from "@/lib/bindings/TabMode";
 import { runPreset, savePreset } from "@/lib/actions";
 import { exeTarget, newItem, urlTarget } from "@/lib/factory";
 import { errorMessage, ipc } from "@/lib/ipc";
-import { extensionOf, presetIssues } from "@/lib/schema";
+import { MAX_ITEMS, extensionOf, presetIssues } from "@/lib/schema";
 import { useAppStore } from "@/store/appStore";
 import { IconPicker } from "./IconPicker";
 import { ItemList } from "./ItemList";
+import { UrlListDialog } from "./UrlListDialog";
 
 const MAX_DELAY_SECONDS = 120;
 
@@ -38,6 +40,7 @@ export function PresetEditor({ initial, isNew }: { initial: Preset; isNew: boole
   const [focusUrlId, setFocusUrlId] = useState<string | null>(null);
   const [showIssues, setShowIssues] = useState(false);
   const [pickingApps, setPickingApps] = useState(false);
+  const [addingUrlList, setAddingUrlList] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -95,6 +98,8 @@ export function PresetEditor({ initial, isNew }: { initial: Preset; isNew: boole
     setFocusUrlId(item.id);
     addItems([item], true);
   };
+
+  const addUrlList = (urls: string[]) => addItems(urls.map((url) => newItem(urlTarget(url))));
 
   const addApps = (apps: InstalledApp[]) =>
     addItems(
@@ -211,11 +216,11 @@ export function PresetEditor({ initial, isNew }: { initial: Preset; isNew: boole
           </section>
         </aside>
 
-        <section className="flex min-w-0 flex-1 flex-col overflow-y-auto p-6">
+        <section
+          aria-label={t("editor.items")}
+          className="flex min-w-0 flex-1 flex-col overflow-y-auto p-6"
+        >
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <h2 className="mr-auto text-xs font-semibold uppercase tracking-wide text-muted">
-              {t("editor.items")}
-            </h2>
             <Button compact icon={<AppWindow size={15} />} onClick={() => setPickingApps(true)}>
               {t("editor.addApp")}
             </Button>
@@ -224,6 +229,9 @@ export function PresetEditor({ initial, isNew }: { initial: Preset; isNew: boole
             </Button>
             <Button compact icon={<Globe size={15} />} onClick={addUrl}>
               {t("editor.addUrl")}
+            </Button>
+            <Button compact icon={<ListPlus size={15} />} onClick={() => setAddingUrlList(true)}>
+              {t("editor.addUrlList")}
             </Button>
             <Button compact icon={<Folder size={15} />} onClick={() => void addPath(true)}>
               {t("editor.addFolder")}
@@ -263,6 +271,13 @@ export function PresetEditor({ initial, isNew }: { initial: Preset; isNew: boole
       </div>
 
       {pickingApps ? <AppPicker onClose={() => setPickingApps(false)} onAdd={addApps} /> : null}
+      {addingUrlList ? (
+        <UrlListDialog
+          available={Math.max(0, MAX_ITEMS - draft.items.length)}
+          onClose={() => setAddingUrlList(false)}
+          onAdd={addUrlList}
+        />
+      ) : null}
       {confirmLeave ? (
         <Modal
           title={t("editor.unsavedTitle")}

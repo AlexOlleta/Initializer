@@ -60,9 +60,10 @@
     "defaultDelay": "Delay between items (seconds)",
     "items": "Items",
     "noItems": "Add programs, apps, websites, folders or files.",
-    "addApp": "Installed app",
+    "addApp": "App",
     "addExe": "Program (.exe)",
     "addUrl": "Website",
+    "addUrlList": "Website list",
     "addFolder": "Folder",
     "addFile": "File",
     "unsavedTitle": "Discard changes?",
@@ -126,6 +127,16 @@
     "loading": "Loading installed apps…",
     "empty": "No apps match your search.",
     "add": "Add"
+  },
+  "urlList": {
+    "title": "Add website list",
+    "label": "Addresses",
+    "hint": "One per line. Each one is added as a separate Website item.",
+    "add": "Add",
+    "ignored_one": "{{count}} line is not a valid address and will be ignored:",
+    "ignored_other": "{{count}} lines are not valid addresses and will be ignored:",
+    "tooMany_one": "Too many items: only {{count}} more fits in this preset.",
+    "tooMany_other": "Too many items: only {{count}} more fit in this preset."
   },
   "settings": {
     "title": "Settings",

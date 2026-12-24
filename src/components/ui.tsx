@@ -85,13 +85,25 @@ export function Field({
   );
 }
 
-const INPUT_CLASS =
-  "h-9 w-full rounded-lg border border-border bg-surface px-3 text-sm outline-none transition-colors placeholder:text-muted/70 focus:border-accent";
+const CONTROL_CLASS =
+  "w-full rounded-lg border border-border bg-surface px-3 text-sm outline-none transition-colors placeholder:text-muted/70 focus:border-accent";
+const INPUT_CLASS = `h-9 ${CONTROL_CLASS}`;
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   const { className = "", ...rest } = props;
   return (
     <input type="text" spellCheck={false} className={`${INPUT_CLASS} ${className}`} {...rest} />
+  );
+}
+
+export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const { className = "", ...rest } = props;
+  return (
+    <textarea
+      spellCheck={false}
+      className={`${CONTROL_CLASS} resize-none py-2 ${className}`}
+      {...rest}
+    />
   );
 }
 
